@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ferretería - Productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Fuente e íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #ff6600;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    main {
+      padding: 20px;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    .producto-detalle {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      display: none;
+    }
+    .producto-detalle h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #333;
+      display: flex;
+      align-items: center;
+    }
+    .producto-detalle h2 i {
+      margin-right: 8px;
+      color: #ff6600;
+    }
+    .producto-detalle p {
+      margin: 8px 0;
+      font-size: 15px;
+    }
+    .producto-detalle strong {
+      color: #555;
+    }
+    /* Adaptación móvil */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 18px;
+      }
+      .producto-detalle {
+        padding: 10px;
+      }
+      .producto-detalle h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fa-solid fa-screwdriver-wrench"></i> Ferretería - Catálogo</h1>
+  </header>
+
+  <main>
+    <label for="listaProductos">Seleccione un producto:</label>
+    <select id="listaProductos">
+      <option value="">-- Elija --</option>
+      <option value="prod1">Taladro Eléctrico</option>
+      <option value="prod2">Martillo</option>
+      <option value="prod3">Caja de Tornillos</option>
+    </select>
+
+    <div id="detalle" class="producto-detalle">
+      <h2><i class="fa-solid fa-box"></i> <span id="nombre"></span></h2>
+      <p><strong>Código:</strong> <span id="codigo"></span></p>
+      <p><strong>Descripción:</strong> <span id="descripcion"></span></p>
+      <p><strong>Marca:</strong> <span id="marca"></span></p>
+      <p><strong>Disponibilidad:</strong> <span id="disponibilidad"></span></p>
+    </div>
+  </main>
+
+  <script>
+    const productos = {
+      "prod1": {
+        nombre: "Taladro Eléctrico",
+        codigo: "FER001",
+        descripcion: "Taladro eléctrico de 500W, ideal para trabajos domésticos.",
+        marca: "Marca X",
+        disponibilidad: "En stock"
+      },
+      "prod2": {
+        nombre: "Martillo",
+        codigo: "FER002",
+        descripcion: "Martillo de acero con mango ergonómico.",
+        marca: "Marca Y",
+        disponibilidad: "Agotado"
+      },
+      "prod3": {
+        nombre: "Caja de Tornillos",
+        codigo: "FER003",
+        descripcion: "Caja con 200 tornillos variados.",
+        marca: "Marca Z",
+        disponibilidad: "En stock"
+      }
+    };
+
+    const lista = document.getElementById("listaProductos");
+    const detalle = document.getElementById("detalle");
+
+    lista.addEventListener("change", function() {
+      const producto = productos[this.value];
+      if (producto) {
+        document.getElementById("nombre").textContent = producto.nombre;
+        document.getElementById("codigo").textContent = producto.codigo;
+        document.getElementById("descripcion").textContent = producto.descripcion;
+        document.getElementById("marca").textContent = producto.marca;
+        document.getElementById("disponibilidad").textContent = producto.disponibilidad;
+        detalle.style.display = "block";
+      } else {
+        detalle.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
